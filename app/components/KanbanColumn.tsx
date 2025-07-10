@@ -11,11 +11,10 @@ interface KanbanColumnProps {
   column: KanbanColumnType;
   cards: KanbanCardType[];
   onCardClick: (card: KanbanCardType) => void;
-  onMoveCard: (id: string, newStatus: KanbanStatus) => void;
   onAddCard: (title: string, description: string, status: KanbanStatus) => void;
 }
 
-export function KanbanColumn({ column, cards, onCardClick, onMoveCard, onAddCard }: KanbanColumnProps) {
+export function KanbanColumn({ column, cards, onCardClick, onAddCard }: KanbanColumnProps) {
   return (
     <Paper
       elevation={2}
@@ -39,7 +38,6 @@ export function KanbanColumn({ column, cards, onCardClick, onMoveCard, onAddCard
             key={card.id}
             card={card}
             onCardClick={onCardClick}
-            onMoveCard={onMoveCard}
           />
         ))}
         

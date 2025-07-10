@@ -46,7 +46,7 @@ const columns: KanbanColumnType[] = [
 ];
 
 export function KanbanBoard() {
-  const { addCard, updateCard, moveCard, deleteCard, getCardsByStatus } = useKanban();
+  const { addCard, deleteCard, getCardsByStatus } = useKanban();
   const [selectedCard, setSelectedCard] = useState<KanbanCard | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
 
@@ -92,7 +92,6 @@ export function KanbanBoard() {
                 column={column}
                 cards={getCardsByStatus(column.id)}
                 onCardClick={handleCardClick}
-                onMoveCard={moveCard}
                 onAddCard={addCard}
               />
             </Box>
@@ -103,7 +102,6 @@ export function KanbanBoard() {
           card={selectedCard}
           open={modalOpen}
           onClose={handleCloseModal}
-          onUpdate={updateCard}
           onDelete={deleteCard}
         />
       </Container>

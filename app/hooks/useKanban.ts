@@ -9,10 +9,11 @@ export function useKanban() {
   useEffect(() => {
     fetch(API_URL)
       .then(response => response.json())
-      .then(data => setCards(data.map((card: any) => ({
+      .then(data => setCards(data.map((card: KanbanCard) => ({
         ...card,
-        createdAt: new Date(card.createdAt)
-      }))))
+        id: card.id || null
+      } as KanbanCard)
+    )))
       .catch(error => console.error('Erreur lors du chargement des cartes:', error));
   }, []);
 
@@ -36,15 +37,6 @@ export function useKanban() {
       .catch(error => console.error('Erreur lors de l\'ajout de la carte:', error));
   };
 
-  const updateCard = (id: string, updates: Partial<KanbanCard>) => {
-    setCards(prev => prev.map(card =>
-      card.id === id ? { ...card, ...updates } : card
-    ));
-  };
-
-  const moveCard = (id: string, newStatus: KanbanStatus) => {
-    updateCard(id, { status: newStatus });
-  };
 
   const deleteCard = (id: string) => {
     fetch(`${API_URL}/${id}`, {
@@ -61,8 +53,6 @@ export function useKanban() {
   return {
     cards,
     addCard,
-    updateCard,
-    moveCard,
     deleteCard,
     getCardsByStatus
   };

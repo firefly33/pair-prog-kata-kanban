@@ -1,4 +1,3 @@
-import React from 'react';
 import {
   Card,
   CardContent,
@@ -16,7 +15,6 @@ import type { KanbanCard as KanbanCardType, KanbanStatus } from '../types/kanban
 interface KanbanCardProps {
   card: KanbanCardType;
   onCardClick: (card: KanbanCardType) => void;
-  onMoveCard: (id: string, newStatus: KanbanStatus) => void;
 }
 
 const statusOrder: KanbanStatus[] = ['todo', 'doing', 'done'];
@@ -32,24 +30,10 @@ const statusColors = {
   done: '#4caf50'
 };
 
-export function KanbanCard({ card, onCardClick, onMoveCard }: KanbanCardProps) {
+export function KanbanCard({ card, onCardClick }: KanbanCardProps) {
   const currentIndex = statusOrder.indexOf(card.status);
   const canMoveLeft = currentIndex > 0;
   const canMoveRight = currentIndex < statusOrder.length - 1;
-
-  const handleMoveLeft = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (canMoveLeft && card.id) {
-      onMoveCard(card.id, statusOrder[currentIndex - 1]);
-    }
-  };
-
-  const handleMoveRight = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (canMoveRight && card.id) {
-      onMoveCard(card.id, statusOrder[currentIndex + 1]);
-    }
-  };
 
   const handleCardClick = () => {
     onCardClick(card);
@@ -105,7 +89,7 @@ export function KanbanCard({ card, onCardClick, onMoveCard }: KanbanCardProps) {
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <IconButton
             size="small"
-            onClick={handleMoveLeft}
+            onClick={() => console.log('Card clicked:', card)}
             disabled={!canMoveLeft}
             sx={{ opacity: canMoveLeft ? 1 : 0.3 }}
           >
@@ -114,7 +98,7 @@ export function KanbanCard({ card, onCardClick, onMoveCard }: KanbanCardProps) {
 
           <IconButton
             size="small"
-            onClick={handleMoveRight}
+            onClick={() => console.log('Card clicked:', card)}
             disabled={!canMoveRight}
             sx={{ opacity: canMoveRight ? 1 : 0.3 }}
           >
