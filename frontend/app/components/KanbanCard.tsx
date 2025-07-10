@@ -17,17 +17,17 @@ interface KanbanCardProps {
   onCardClick: (card: KanbanCardType) => void;
 }
 
-const statusOrder: KanbanStatus[] = ['todo', 'doing', 'done'];
+const statusOrder: KanbanStatus[] = ['TODO', 'DOING', 'DONE'];
 const statusLabels = {
-  todo: 'À faire',
-  doing: 'En cours',
-  done: 'Terminé'
+  TODO: 'À faire',
+  DOING: 'En cours',
+  DONE: 'Terminé'
 };
 
 const statusColors = {
-  todo: '#f44336',
-  doing: '#ff9800',
-  done: '#4caf50'
+  TODO: '#f44336',
+  DOING: '#ff9800',
+  DONE: '#4caf50'
 };
 
 export function KanbanCard({ card, onCardClick }: KanbanCardProps) {

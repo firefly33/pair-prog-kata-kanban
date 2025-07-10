@@ -29,17 +29,17 @@ const theme = createTheme({
 
 const columns: KanbanColumnType[] = [
   {
-    id: 'todo',
+    id: 'TODO',
     title: 'À faire',
     color: '#f44336'
   },
   {
-    id: 'doing',
+    id: 'DOING',
     title: 'En cours',
     color: '#ff9800'
   },
   {
-    id: 'done',
+    id: 'DONE',
     title: 'Terminé',
     color: '#4caf50'
   }

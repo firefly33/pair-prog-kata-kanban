@@ -1,4 +1,4 @@
-export type KanbanStatus = 'todo' | 'doing' | 'done';
+export type KanbanStatus = 'TODO' | 'DOING' | 'DONE';
 
 export interface KanbanCard {
   id: string | null;

@@ -12,7 +12,6 @@ export function useKanban() {
       .then(data => setCards(data.issues.map((card: KanbanCard) => ({
         ...card,
         id: card.id ?? null,
-        status: card.status.toLowerCase(),
       } as KanbanCard)
     )))
       .catch(error => console.error('Erreur lors du chargement des cartes:', error));

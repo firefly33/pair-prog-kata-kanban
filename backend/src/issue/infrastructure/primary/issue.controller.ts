@@ -1,9 +1,8 @@
-import {Request, Response} from 'express';
-import {IssueService} from "@/issue/domain/issue.service";
-import {config} from '@/shared/config/config';
-import {Issue} from "@/issue/domain/Issue";
-import {CreateIssueDto} from "@/issue/infrastructure/primary/create-issue.dto";
-import {UnknownIssueException} from "@/issue/domain/issue.exception";
+import { Request, Response } from 'express';
+import { IssueService } from "@/issue/domain/issue.service";
+import { Issue } from "@/issue/domain/Issue";
+import { CreateIssueDto } from "@/issue/infrastructure/primary/create-issue.dto";
+import { UnknownIssueException } from "@/issue/domain/issue.exception";
 
 
 export class IssueController {
@@ -27,7 +26,7 @@ export class IssueController {
 
         res.status(201)
           .header("Location", `/issues/${issue.id}`)
-          .send();
+          .json(issue);
     }
 
     async update(req: Request, res: Response): Promise<void> {
