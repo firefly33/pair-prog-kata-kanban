@@ -1,0 +1,34 @@
+# Local infra
+docker/dynamodb
+
+# VSCode
+.vscode
+.vscode/*
+
+# dev/build outputs
+.output
+.data
+.nitro
+.cache
+dist
+coverage
+reports
+
+# Node dependencies
+node_modules
+
+# Logs
+logs
+*.log
+
+# Misc
+.DS_Store
+.fleet
+.idea
+
+# Local env files
+.env
+.env.*
+!.env.example
+!.env.development
+.dependencygraph/*

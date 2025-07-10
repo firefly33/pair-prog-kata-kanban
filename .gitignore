@@ -1,6 +1,12 @@
-.DS_Store
-/node_modules/
+# VSCode
+.vscode
+.vscode/*
 
-# React Router
-/.react-router/
-/build/
+# IDEA
+.idea
+
+# Misc
+.DS_Store
+.fleet
+.idea
+

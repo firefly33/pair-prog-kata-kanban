@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import type { KanbanCard, KanbanStatus } from '../types/kanban';
 
-const API_URL = 'http://localhost:3000/kanban';
+const API_URL = 'http://localhost:8080/api/issues';
 
 export function useKanban() {
   const [cards, setCards] = useState<KanbanCard[]>([]);
@@ -9,9 +9,10 @@ export function useKanban() {
   useEffect(() => {
     fetch(API_URL)
       .then(response => response.json())
-      .then(data => setCards(data.map((card: KanbanCard) => ({
+      .then(data => setCards(data.issues.map((card: KanbanCard) => ({
         ...card,
-        id: card.id || null
+        id: card.id ?? null,
+        status: card.status.toLowerCase(),
       } as KanbanCard)
     )))
       .catch(error => console.error('Erreur lors du chargement des cartes:', error));
