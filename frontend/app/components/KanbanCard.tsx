@@ -43,7 +43,6 @@ export function KanbanCard({ card, onCardClick }: KanbanCardProps) {
     <Card
       sx={{
         mb: 2,
-        cursor: 'pointer',
         transition: 'all 0.2s ease-in-out',
         '&:hover': {
           transform: 'translateY(-2px)',
@@ -51,11 +50,11 @@ export function KanbanCard({ card, onCardClick }: KanbanCardProps) {
         },
         borderLeft: `4px solid ${statusColors[card.status]}`
       }}
-      onClick={handleCardClick}
     >
       <CardContent sx={{ pb: 1 }}>
+        <div onClick={handleCardClick} style={{ cursor: 'pointer' }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 1 }}>
-          <Typography variant="h6" component="h3" sx={{ flexGrow: 1, fontSize: '1rem' }}>
+          <Typography component="h3" sx={{ flexGrow: 1, fontSize: '1rem' }}>
             {card.title}
           </Typography>
           <Chip
@@ -85,6 +84,7 @@ export function KanbanCard({ card, onCardClick }: KanbanCardProps) {
             {card.description}
           </Typography>
         )}
+        </div>
 
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <IconButton

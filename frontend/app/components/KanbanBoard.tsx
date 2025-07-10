@@ -71,7 +71,7 @@ export function KanbanBoard() {
           >
             Tableau Kanban
           </Typography>
-          <Typography variant="h6" color="text.secondary">
+          <Typography color="text.secondary">
             Organisez vos tâches efficacement
           </Typography>
         </Box>

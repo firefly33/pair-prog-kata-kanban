@@ -42,8 +42,8 @@ export function CardModal({ card, open, onClose, onDelete }: CardModalProps) {
   return (
     <Dialog open={open}  maxWidth="sm" fullWidth>
       <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Typography variant="h6">{card.title}</Typography>
-        
+          <Typography>{card.title}</Typography>
+
         <IconButton onClick={() => onClose()} size="small">
           <CloseIcon />
         </IconButton>
@@ -64,7 +64,7 @@ export function CardModal({ card, open, onClose, onDelete }: CardModalProps) {
               {card.description || 'Aucune description'}
             </Typography>
           </Box>
-        
+
       </DialogContent>
 
       <DialogActions sx={{ justifyContent: 'space-between' }}>
