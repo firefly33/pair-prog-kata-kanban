@@ -1,8 +1,7 @@
 import {
   Paper,
   Typography,
-  Box,
-  Badge
+  Box
 } from '@mui/material';
 import { KanbanCard } from './KanbanCard';
 import { AddCardButton } from './AddCardButton';
@@ -29,19 +28,9 @@ export function KanbanColumn({ column, cards, onCardClick, onMoveCard, onAddCard
       }}
     >
       <Box sx={{ mb: 3, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <Badge badgeContent={cards.length} color="primary">
-          <Typography
-            variant="h6"
-            component="h2"
-            sx={{
-              fontWeight: 'bold',
-              color: column.color,
-              textAlign: 'center'
-            }}
-          >
+            <span className='text-2xl font-bold text-gray-800'>
             {column.title}
-          </Typography>
-        </Badge>
+            </span>
       </Box>
 
       <Box sx={{ minHeight: '400px' }}>

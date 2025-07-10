@@ -68,14 +68,6 @@ export function KanbanBoard() {
           <Typography
             variant="h3"
             component="h1"
-            sx={{
-              fontWeight: 'bold',
-              background: 'linear-gradient(45deg, #1976d2, #42a5f5)',
-              backgroundClip: 'text',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              mb: 1
-            }}
           >
             Tableau Kanban
           </Typography>
