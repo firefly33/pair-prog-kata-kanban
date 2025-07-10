@@ -25,8 +25,9 @@ export class IssueController {
 
         const issue = await this.service.create(issueDto.title, issueDto.description);
 
-        res.status(201).header("Location", `http://localhost:${config.port}${config.apiPrefix}/issues/${issue.id}`);
-
+        res.status(201)
+          .header("Location", `/issues/${issue.id}`)
+          .send();
     }
 
     async update(req: Request, res: Response): Promise<void> {
@@ -34,13 +35,14 @@ export class IssueController {
 
       try {
         await this.service.update(issue);
-        res.status(200)
+        res.status(200).send()
       } catch (error) {
         if(error instanceof UnknownIssueException) {
           res.status(404).send({ error: error.message });
-        }else{
-          res.status(500).send({ error: 'internal error' });
+          return;
         }
+          res.status(500).send({ error: 'internal error' });
+
       }
     }
 
@@ -63,6 +65,6 @@ export class IssueController {
         const {id} = req.params;
 
         await this.service.deleteById(id);
-        res.status(204)
+        res.status(204).send()
     }
 }

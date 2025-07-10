@@ -10,7 +10,7 @@ export const createApp = (): Application => {
     const app = express();
 
     // Middlewares de sécurité
-    app.use(helmet());
+   // app.use(helmet());
     app.use(cors({
         origin: config.corsOrigin,
         credentials: true,
