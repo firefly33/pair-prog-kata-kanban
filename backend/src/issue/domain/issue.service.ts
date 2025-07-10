@@ -1,5 +1,6 @@
 import {IssueRepository} from "@/issue/domain/issue.repository";
 import {Issue} from "@/issue/domain/Issue";
+import {UnknownIssueException} from "@/issue/domain/issue.exception";
 
 export class IssueService {
 
@@ -24,4 +25,14 @@ export class IssueService {
     async deleteById(id: string): Promise<void> {
         await this.issueRepository.deleteById(id)
     }
+
+  async update(issue: Issue): Promise<void> {
+      const existingIssue = await this.issueRepository.findById(issue.id);
+      if (!existingIssue) {
+        throw new UnknownIssueException(issue.id)
+      }
+
+      await this.issueRepository.save(issue);
+
+  }
 }

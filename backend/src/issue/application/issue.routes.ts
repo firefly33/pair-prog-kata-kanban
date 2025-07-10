@@ -13,5 +13,9 @@ const issueController: IssueController = new IssueController(issueService);
 
 // Routes
 router.get('/issues', (req: Request, res: Response) => issueController.getAll(req, res));
+router.get('/issues/:id', (req, res) => issueController.getIssueById(req, res));
+router.put('/issues/:id', (req, res) => issueController.update(req, res));
+router.delete('/issues/:id', (req, res) => issueController.delete(req, res));
+router.post('/issues', (req, res) => issueController.create(req, res));
 
 export { router as issueRoutes };

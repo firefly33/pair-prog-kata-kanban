@@ -3,7 +3,7 @@ import {IssueRepository} from "@/issue/domain/issue.repository";
 
 export class InMemoryIssueRepository implements IssueRepository {
 
-    private issues = new Map<string, Issue>();
+    private readonly issues = new Map<string, Issue>();
     private idCounter: number = -1;
 
     constructor(){
