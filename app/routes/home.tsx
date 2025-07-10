@@ -1,13 +1,13 @@
 import type { Route } from "./+types/home";
-import { Welcome } from "../welcome/welcome";
+import { KanbanBoard } from "../components/KanbanBoard";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "New React Router App" },
-    { name: "description", content: "Welcome to React Router!" },
+    { title: "Tableau Kanban" },
+    { name: "description", content: "Application Kanban pour organiser vos tâches" },
   ];
 }
 
 export default function Home() {
-  return <Welcome />;
+  return <KanbanBoard />;
 }
