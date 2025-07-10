@@ -35,7 +35,7 @@ export function CardModal({ card, open, onClose, onUpdate, onDelete }: CardModal
   }, [card]);
 
   const handleSave = () => {
-    if (card && title.trim()) {
+    if (card && card.id && title.trim()) {
       onUpdate(card.id, {
         title: title.trim(),
         description: description.trim()
@@ -45,7 +45,7 @@ export function CardModal({ card, open, onClose, onUpdate, onDelete }: CardModal
   };
 
   const handleDelete = () => {
-    if (card) {
+    if (card && card.id) {
       onDelete(card.id);
       onClose();
     }

@@ -18,7 +18,7 @@ export function useKanban() {
 
   const addCard = (title: string, description: string, status: KanbanStatus) => {
     const newCard: KanbanCard = {
-      id: crypto.randomUUID(),
+      id: null,
       title,
       description,
       status,

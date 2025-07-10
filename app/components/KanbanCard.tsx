@@ -39,14 +39,14 @@ export function KanbanCard({ card, onCardClick, onMoveCard }: KanbanCardProps) {
 
   const handleMoveLeft = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (canMoveLeft) {
+    if (canMoveLeft && card.id) {
       onMoveCard(card.id, statusOrder[currentIndex - 1]);
     }
   };
 
   const handleMoveRight = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (canMoveRight) {
+    if (canMoveRight && card.id) {
       onMoveCard(card.id, statusOrder[currentIndex + 1]);
     }
   };
