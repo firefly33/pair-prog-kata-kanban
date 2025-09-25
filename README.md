@@ -25,6 +25,7 @@ kanban/
 - ✅ **Déplacer des tickets** : Modifier le statut des tickets par glisser-déposer
 - ✅ **Supprimer des tickets** : Retirer des éléments du tableau
 - ✅ **Gestion des statuts** : Organisation par colonnes (À faire, En cours, Terminé)
+- ⏳ **Affecter une personne** : Permettre d'affecter une personne à un ticket
 - ✅ **API RESTful** : Communication frontend-backend structurée
 
 ![img.png](docs/web-ui.png)
