@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import type { KanbanCard, KanbanStatus } from '../types/kanban';
 
-const API_URL = 'http://localhost:8080/api/issues';
+const API_URL = 'http://localhost:8080/api/v1/issues';
 
 export function useKanban() {
   const [cards, setCards] = useState<KanbanCard[]>([]);
